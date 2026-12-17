@@ -467,8 +467,8 @@
     }
   };
   function notify(message, options = {}) {
-    const show = spicetify()?.showNotification;
-    if (typeof show === "function") show(message, options.type === "error", options.duration);
+    const show2 = spicetify()?.showNotification;
+    if (typeof show2 === "function") show2(message, options.type === "error", options.duration);
     else console.log(message);
   }
   var host = {
@@ -534,10 +534,10 @@
   var HEADER_IMAGE = ".main-view-container :is(.b7x0AwQ51vLACMAHB71B, .L0UgUY1nWxdZ3XyrJNMt)";
   var ARTIST_HEADER_IMAGE = '.main-view-container:has([data-testid="artist-page"]) .b7x0AwQ51vLACMAHB71B';
   var CANVAS_CONTAINER_SEL = ".main-nowPlayingView-canvasVisualEnhancement";
-  function hasMountedCanvasMedia(el) {
-    if (!el) return false;
-    if (el.querySelector("video")) return true;
-    const img = el.querySelector("img");
+  function hasMountedCanvasMedia(el2) {
+    if (!el2) return false;
+    if (el2.querySelector("video")) return true;
+    const img = el2.querySelector("img");
     return !!img && !!img.getAttribute("src");
   }
 
@@ -1366,14 +1366,14 @@
   var fadeIdle = 0;
   var kept = [];
   function fadeCss() {
-    const el = `*:not([${KEEP_ATTR}], ${FADE_EXEMPT})`;
+    const el2 = `*:not([${KEEP_ATTR}], ${FADE_EXEMPT})`;
     const scope = `html.${FADE_CLASS}`;
-    return `${scope} ${el}, ${scope} ${el}::before, ${scope} ${el}::after { transition: box-shadow ${FADE_MS}ms ease, outline-color ${FADE_MS}ms ease !important; }`;
+    return `${scope} ${el2}, ${scope} ${el2}::before, ${scope} ${el2}::after { transition: box-shadow ${FADE_MS}ms ease, outline-color ${FADE_MS}ms ease !important; }`;
   }
   function endFade() {
     fadeIdle = 0;
     document.documentElement.classList.remove(FADE_CLASS);
-    for (const el of kept) el.removeAttribute(KEEP_ATTR);
+    for (const el2 of kept) el2.removeAttribute(KEEP_ATTR);
     kept = [];
   }
   function beginFade() {
@@ -1475,8 +1475,8 @@
 
   .encore-bright-accent-set,
   .encore-positive-set,
-  :is(.e-10860-button-primary__inner, .e-101040-button-primary__inner),
-  :is(.e-10860-legacy-chip__inner--selected, .e-101040-legacy-chip__inner--selected),
+  :is(.e-10860-button-primary__inner, .e-101040-button-primary__inner, .e-101111-button-primary__inner),
+  :is(.e-10860-legacy-chip__inner--selected, .e-101040-legacy-chip__inner--selected, .e-101111-legacy-chip__inner--selected),
   .ROfvcnNlxs6JfVH_rwuP [class*="-set"],
   .xVXuIjA9EC0vhgBkCebt {
     --background-base: var(--glowify-accent) !important;
@@ -1550,7 +1550,7 @@
   }
 
   .xVXuIjA9EC0vhgBkCebt,
-  :is(.e-10860-chip-clear, .e-101040-chip-clear),
+  :is(.e-10860-chip-clear, .e-101040-chip-clear, .e-101111-chip-clear),
   .hJaHs3y_Xq6JdoHwJDZA,
   .LG6DAKWydhvZuZ7HhHfL,
   .gpCYVSooVl6Jo7VWniPJ,
@@ -1793,17 +1793,17 @@
       video.src = url;
     });
   }
-  function setMedia(el, media) {
-    let video = el.querySelector(`:scope > video.${VIDEO_CLASS}`);
+  function setMedia(el2, media) {
+    let video = el2.querySelector(`:scope > video.${VIDEO_CLASS}`);
     if (media.video) {
-      el.style.backgroundImage = "none";
+      el2.style.backgroundImage = "none";
       if (!video) {
         video = document.createElement("video");
         video.className = VIDEO_CLASS;
         video.muted = true;
         video.loop = true;
         video.playsInline = true;
-        el.appendChild(video);
+        el2.appendChild(video);
       }
       if (video.getAttribute("src") !== media.video) video.src = media.video;
       return;
@@ -1814,10 +1814,10 @@
       video.load();
       video.remove();
     }
-    el.style.backgroundImage = media.image;
+    el2.style.backgroundImage = media.image;
   }
-  function playMedia(el, on) {
-    const video = el.querySelector(`:scope > video.${VIDEO_CLASS}`);
+  function playMedia(el2, on) {
+    const video = el2.querySelector(`:scope > video.${VIDEO_CLASS}`);
     if (!video) return;
     if (on) void video.play().catch(() => {
     });
@@ -1915,11 +1915,11 @@
     let shown = null;
     let busy = null;
     let queued = null;
-    const set = (els, on) => els.forEach((el) => {
-      el.classList.toggle("active", on);
-      playMedia(el, on);
+    const set = (els, on) => els.forEach((el2) => {
+      el2.classList.toggle("active", on);
+      playMedia(el2, on);
     });
-    function after(el, then) {
+    function after(el2, then) {
       const ctl = new AbortController();
       busy = ctl;
       const finish = () => {
@@ -1930,19 +1930,19 @@
         if (queued !== null) {
           const media = queued;
           queued = null;
-          show(media);
+          show2(media);
         }
       };
-      void getComputedStyle(el).opacity;
-      const fading = el.getAnimations().some((anim) => anim instanceof CSSTransition && anim.transitionProperty === "opacity");
+      void getComputedStyle(el2).opacity;
+      const fading = el2.getAnimations().some((anim) => anim instanceof CSSTransition && anim.transitionProperty === "opacity");
       if (!fading) return finish();
       const onEnd = (e) => {
-        if (e.target === el && e.propertyName === "opacity") finish();
+        if (e.target === el2 && e.propertyName === "opacity") finish();
       };
-      el.addEventListener("transitionend", onEnd, { signal: ctl.signal });
-      el.addEventListener("transitioncancel", onEnd, { signal: ctl.signal });
+      el2.addEventListener("transitionend", onEnd, { signal: ctl.signal });
+      el2.addEventListener("transitioncancel", onEnd, { signal: ctl.signal });
     }
-    function show(media) {
+    function show2(media) {
       if (busy) {
         queued = media;
         return;
@@ -1950,7 +1950,7 @@
       const prev = shown;
       const next = prev === bottom ? top : bottom;
       shown = next;
-      next.forEach((el) => setMedia(el, media));
+      next.forEach((el2) => setMedia(el2, media));
       if (!prev) {
         set(next, true);
         after(next[0], () => {
@@ -1959,13 +1959,13 @@
         set(next, true);
         after(top[0], () => set(prev, false));
       } else {
-        next.forEach((el) => {
-          el.style.transition = "none";
+        next.forEach((el2) => {
+          el2.style.transition = "none";
         });
         set(next, true);
         void next[0].offsetWidth;
-        next.forEach((el) => {
-          el.style.transition = "";
+        next.forEach((el2) => {
+          el2.style.transition = "";
         });
         set(prev, false);
         after(top[0], () => {
@@ -1973,7 +1973,7 @@
       }
     }
     return {
-      show,
+      show: show2,
       hide() {
         busy?.abort();
         busy = null;
@@ -2190,12 +2190,12 @@
   var START_CLASS = "glowify-popup-bouncing--start";
   var RUN_CLASS = "glowify-popup-bouncing--run";
   var CLONE_CLASS = "glowify-popup-clone";
-  var POPUP_SELECTOR = ".yp9K_GG6MgsoxKPtPMPE, .w3ZKsZqmWIEYbad3RN9N, .xBwudyWl0JKIQLuT1MCd, .ATzSlFakPhgCcp6m2wgQ";
+  var POPUP_SELECTOR = ".yp9K_GG6MgsoxKPtPMPE, .w3ZKsZqmWIEYbad3RN9N:not(.e-101111-menu), .xBwudyWl0JKIQLuT1MCd, .ATzSlFakPhgCcp6m2wgQ, div:has(> .e-101111-menu)";
   var SIZE_CONTAINED = "[data-scroll-size-contained]";
   function isInsideContained(node) {
-    const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
-    const contained = el?.closest(SIZE_CONTAINED);
-    return !!contained && contained !== el;
+    const el2 = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    const contained = el2?.closest(SIZE_CONTAINED);
+    return !!contained && contained !== el2;
   }
   function ensureStyle() {
     if (document.getElementById(STYLE_ID2)) return;
@@ -2213,30 +2213,30 @@
     const enterCleanups = /* @__PURE__ */ new WeakMap();
     const lastRect = /* @__PURE__ */ new WeakMap();
     const lastBackground = /* @__PURE__ */ new WeakMap();
-    function bounceIn(el, triggerBtn) {
-      if (!el || !enabled) return;
+    function bounceIn(el2, triggerBtn) {
+      if (!el2 || !enabled) return;
       if (triggerBtn?.id === "glowify-settings-gear-btn") return;
-      enterCleanups.get(el)?.();
-      el.classList.remove(RUN_CLASS);
-      el.classList.add(BASE_CLASS, START_CLASS);
-      void el.offsetWidth;
-      el.classList.remove(START_CLASS);
-      el.classList.add(RUN_CLASS);
+      enterCleanups.get(el2)?.();
+      el2.classList.remove(RUN_CLASS);
+      el2.classList.add(BASE_CLASS, START_CLASS);
+      void el2.offsetWidth;
+      el2.classList.remove(START_CLASS);
+      el2.classList.add(RUN_CLASS);
       const done = () => {
-        el.removeEventListener("transitionend", done);
+        el2.removeEventListener("transitionend", done);
         window.clearTimeout(timer3);
-        enterCleanups.delete(el);
-        el.classList.remove(BASE_CLASS, START_CLASS, RUN_CLASS);
+        enterCleanups.delete(el2);
+        el2.classList.remove(BASE_CLASS, START_CLASS, RUN_CLASS);
       };
       const timer3 = window.setTimeout(done, ENTER_DURATION_MS + 120);
-      el.addEventListener("transitionend", done, { once: true });
-      enterCleanups.set(el, done);
+      el2.addEventListener("transitionend", done, { once: true });
+      enterCleanups.set(el2, done);
     }
-    function fadeOutClone(el) {
+    function fadeOutClone(el2) {
       if (!enabled) return;
-      const rect = lastRect.get(el);
+      const rect = lastRect.get(el2);
       if (!rect || rect.width === 0 || rect.height === 0) return;
-      const clone = el.cloneNode(true);
+      const clone = el2.cloneNode(true);
       clone.classList.add(CLONE_CLASS);
       clone.classList.remove(BASE_CLASS, START_CLASS, RUN_CLASS);
       const s2 = clone.style;
@@ -2252,7 +2252,7 @@
       s2.transformOrigin = "top center";
       s2.transform = "translateY(0) scale(1)";
       s2.opacity = "1";
-      const background2 = lastBackground.get(el);
+      const background2 = lastBackground.get(el2);
       if (background2) s2.backgroundColor = background2;
       document.body.appendChild(clone);
       requestAnimationFrame(() => {
@@ -2270,23 +2270,23 @@
     }
     const prevVisible = /* @__PURE__ */ new WeakMap();
     const expandedState = /* @__PURE__ */ new WeakMap();
-    function isVisible(el) {
-      if (!el) return false;
-      const cs = getComputedStyle(el);
+    function isVisible(el2) {
+      if (!el2) return false;
+      const cs = getComputedStyle(el2);
       if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return false;
-      return el.offsetParent !== null;
+      return el2.offsetParent !== null;
     }
     function scanPopups() {
-      document.querySelectorAll(POPUP_SELECTOR).forEach((el) => {
-        if (el.classList.contains(CLONE_CLASS)) return;
-        const was = !!prevVisible.get(el);
-        const now = isVisible(el);
+      document.querySelectorAll(POPUP_SELECTOR).forEach((el2) => {
+        if (el2.classList.contains(CLONE_CLASS)) return;
+        const was = !!prevVisible.get(el2);
+        const now = isVisible(el2);
         if (now) {
-          lastRect.set(el, el.getBoundingClientRect());
-          lastBackground.set(el, getComputedStyle(el).backgroundColor);
-          if (!was) bounceIn(el);
+          lastRect.set(el2, el2.getBoundingClientRect());
+          lastBackground.set(el2, getComputedStyle(el2).backgroundColor);
+          if (!was) bounceIn(el2);
         }
-        prevVisible.set(el, now);
+        prevVisible.set(el2, now);
       });
     }
     function collectRemovedPopups(node, out) {
@@ -4490,15 +4490,15 @@
         if (overlay) {
           overlay.classList.remove("overlay-visible");
           overlay.classList.add("overlay-closing");
-          document.querySelectorAll("body > .glowifyTooltipPopup, body > .glowifySectionNavScrollBtn").forEach((el) => {
-            el.style.display = "none";
+          document.querySelectorAll("body > .glowifyTooltipPopup, body > .glowifySectionNavScrollBtn").forEach((el2) => {
+            el2.style.display = "none";
           });
           setTimeout(() => {
             try {
               ReactDOM.unmountComponentAtNode(overlay.querySelector("div"));
             } catch {
             }
-            document.querySelectorAll("body > .glowifyTooltipPopup, body > .glowifySectionNavScrollBtn").forEach((el) => el.remove());
+            document.querySelectorAll("body > .glowifyTooltipPopup, body > .glowifySectionNavScrollBtn").forEach((el2) => el2.remove());
             overlay.remove();
           }, 400);
         }
@@ -5090,17 +5090,17 @@ ${HEADER_IMAGE} {
     }
     const WIDTH_MS = 400;
     let marqueeTimer = 0;
-    function fitWidth(el, wraps) {
+    function fitWidth(el2, wraps) {
       wraps.forEach(resetMarquee);
-      const from = el.getBoundingClientRect().width;
-      el.style.width = "";
-      const to = el.getBoundingClientRect().width;
+      const from = el2.getBoundingClientRect().width;
+      el2.style.width = "";
+      const to = el2.getBoundingClientRect().width;
       const animate = from > 0 && Math.abs(from - to) > 0.5;
       if (animate) {
-        el.style.width = `${from}px`;
-        void el.offsetWidth;
+        el2.style.width = `${from}px`;
+        void el2.offsetWidth;
       }
-      el.style.width = `${to}px`;
+      el2.style.width = `${to}px`;
       window.clearTimeout(marqueeTimer);
       marqueeTimer = window.setTimeout(() => wraps.forEach(setupMarquee), animate ? WIDTH_MS + 20 : 0);
     }
@@ -5132,13 +5132,13 @@ ${HEADER_IMAGE} {
       const artistUri = allArtists[0]?.uri || "";
       const imageRaw = meta.image_url || meta.image_xlarge_url || meta.image_large_url || meta.image_small_url || "";
       const image = resolveSpotifyImage(imageRaw);
-      const el = ensureCard();
-      if (!el) return;
-      const coverEl = el.querySelector(".nsc-cover");
-      const titleLink = el.querySelector(".nsc-title-link");
-      const artistInner = el.querySelector(".nsc-artist-wrap .nsc-marquee-inner");
-      const titleWrap = el.querySelector(".nsc-title-wrap");
-      const artistWrap = el.querySelector(".nsc-artist-wrap");
+      const el2 = ensureCard();
+      if (!el2) return;
+      const coverEl = el2.querySelector(".nsc-cover");
+      const titleLink = el2.querySelector(".nsc-title-link");
+      const artistInner = el2.querySelector(".nsc-artist-wrap .nsc-marquee-inner");
+      const titleWrap = el2.querySelector(".nsc-title-wrap");
+      const artistWrap = el2.querySelector(".nsc-artist-wrap");
       if (coverEl) {
         const frame = coverEl.parentElement;
         if (image) {
@@ -5178,11 +5178,11 @@ ${HEADER_IMAGE} {
           artistInner.appendChild(artistContainer);
         }
       }
-      el.classList.toggle("nsc-hidden", false);
+      el2.classList.toggle("nsc-hidden", false);
       repositionCard();
       if (uri !== lastUri) {
         lastUri = uri;
-        fitWidth(el, [titleWrap, artistWrap].filter(Boolean));
+        fitWidth(el2, [titleWrap, artistWrap].filter(Boolean));
         repositionCard();
       }
     }
@@ -5221,15 +5221,15 @@ ${HEADER_IMAGE} {
     let barObserver = null;
     let lastBar = null;
     function watchPlayerBar() {
-      const el = document.querySelector(PLAYER_BAR_FADE);
-      if (el === lastBar) return;
-      lastBar = el;
+      const el2 = document.querySelector(PLAYER_BAR_FADE);
+      if (el2 === lastBar) return;
+      lastBar = el2;
       barObserver?.disconnect();
       barObserver = null;
-      const apply2 = () => card?.classList.toggle("nsc-cinema-hidden", !!el?.classList.contains(PLAYER_BAR_HIDDEN));
-      if (el) {
+      const apply2 = () => card?.classList.toggle("nsc-cinema-hidden", !!el2?.classList.contains(PLAYER_BAR_HIDDEN));
+      if (el2) {
         barObserver = new MutationObserver(apply2);
-        barObserver.observe(el, { attributes: true, attributeFilter: ["class"] });
+        barObserver.observe(el2, { attributes: true, attributeFilter: ["class"] });
       }
       apply2();
     }
@@ -5446,7 +5446,7 @@ ${HEADER_IMAGE} {
   function installCoverSwipe() {
     (() => {
       const anyWin = window;
-      const STYLE_ID20 = "cs-cover-swipe";
+      const STYLE_ID21 = "cs-cover-swipe";
       const TRACK_ID = "cs-track";
       const HOST_CLASS = "cs-host";
       const TRAVEL = 2;
@@ -5467,10 +5467,10 @@ ${HEADER_IMAGE} {
       const CONTAINER_SEL = ".main-nowPlayingView-coverArtContainer";
       const SPOTIFY_COVER_SEL = ".main-nowPlayingView-coverArtVisualEnhancement";
       const SIDEBAR_SEL = ".Root__right-sidebar";
-      document.getElementById(STYLE_ID20)?.remove();
+      document.getElementById(STYLE_ID21)?.remove();
       anyWin.__coverSwipeOff?.();
       const style = document.createElement("style");
-      style.id = STYLE_ID20;
+      style.id = STYLE_ID21;
       style.textContent = `
         ${CONTAINER_SEL}.${HOST_CLASS} > ${SPOTIFY_COVER_SEL} {
             visibility: hidden !important;
@@ -5575,14 +5575,14 @@ ${HEADER_IMAGE} {
         const start4 = document.querySelector(CONTAINER_SEL);
         if (!start4) return "cover container not found";
         const rows = [];
-        for (let el = start4; el && el !== document.documentElement; el = el.parentElement) {
-          const cs = getComputedStyle(el);
+        for (let el2 = start4; el2 && el2 !== document.documentElement; el2 = el2.parentElement) {
+          const cs = getComputedStyle(el2);
           const clips = cs.overflowX !== "visible";
           const containing = cs.transform !== "none" || cs.filter !== "none" || cs.backdropFilter !== "none" || cs.contain !== "none";
           if (!clips && !containing) continue;
-          const r = el.getBoundingClientRect();
+          const r = el2.getBoundingClientRect();
           rows.push({
-            el: el.className || el.tagName,
+            el: el2.className || el2.tagName,
             overflowX: cs.overflowX,
             clipMargin: cs.overflowClipMargin || "",
             transform: cs.transform === "none" ? "" : "yes",
@@ -5645,10 +5645,10 @@ ${HEADER_IMAGE} {
       const getNextCoverUrl = () => {
         const url = trackToImageUrl(getNextItem());
         if (url) return url;
-        const el = document.querySelector("#glowify-next-song-card .nsc-cover");
-        if (!el) return "";
-        if (el.tagName === "IMG") return el.src;
-        const m2 = getComputedStyle(el).backgroundImage.match(/url\(["']?(.+?)["']?\)/);
+        const el2 = document.querySelector("#glowify-next-song-card .nsc-cover");
+        if (!el2) return "";
+        if (el2.tagName === "IMG") return el2.src;
+        const m2 = getComputedStyle(el2).backgroundImage.match(/url\(["']?(.+?)["']?\)/);
         return m2 ? m2[1] : "";
       };
       const getPrevCoverUrl = () => trackToImageUrl(getPrevItem());
@@ -5722,9 +5722,9 @@ ${HEADER_IMAGE} {
         return cs.display !== "none" && cs.visibility !== "hidden";
       };
       const checkCanvasVisible = () => {
-        const el = document.querySelector(CANVAS_SEL);
-        if (hasMountedCanvasMedia(el)) {
-          const cs = getComputedStyle(el);
+        const el2 = document.querySelector(CANVAS_SEL);
+        if (hasMountedCanvasMedia(el2)) {
+          const cs = getComputedStyle(el2);
           if (cs.display !== "none" && cs.visibility !== "hidden") return true;
         }
         return checkVideoVisible();
@@ -5736,16 +5736,16 @@ ${HEADER_IMAGE} {
       const unclipAncestors = (from) => {
         clearUnclipped();
         const stop3 = document.querySelector(SIDEBAR_SEL);
-        for (let el = from; el && el !== stop3; el = el.parentElement) {
-          const cs = getComputedStyle(el);
+        for (let el2 = from; el2 && el2 !== stop3; el2 = el2.parentElement) {
+          const cs = getComputedStyle(el2);
           if (cs.overflowX === "visible") continue;
-          el.classList.add(UNCLIP_CLASS);
-          if (!/auto|scroll/.test(cs.overflowY)) el.classList.add(UNCLIP_BOTH_CLASS);
-          unclipped.push(el);
+          el2.classList.add(UNCLIP_CLASS);
+          if (!/auto|scroll/.test(cs.overflowY)) el2.classList.add(UNCLIP_BOTH_CLASS);
+          unclipped.push(el2);
         }
       };
       const clearUnclipped = () => {
-        for (const el of unclipped) el.classList.remove(UNCLIP_CLASS, UNCLIP_BOTH_CLASS);
+        for (const el2 of unclipped) el2.classList.remove(UNCLIP_CLASS, UNCLIP_BOTH_CLASS);
         unclipped = [];
       };
       const mount4 = (container) => {
@@ -6127,7 +6127,7 @@ ${HEADER_IMAGE} {
         if (player3) {
           player3.off?.("track", onSongChange);
         }
-        document.getElementById(STYLE_ID20)?.remove();
+        document.getElementById(STYLE_ID21)?.remove();
         delete anyWin.__coverSwipeOff;
       };
       onStop(() => anyWin.__coverSwipeOff?.());
@@ -6191,8 +6191,8 @@ ${HEADER_IMAGE} {
     return Boolean(host.Player?.isPlaying);
   }
   function isTyping(target) {
-    const el = target;
-    return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    const el2 = target;
+    return !!el2 && (el2.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el2.tagName));
   }
 
   // src/settings/features/vinylCoverArt.ts
@@ -6586,7 +6586,7 @@ ${DISC}::after {
     };
     const removeAllContainers = () => {
       try {
-        document.querySelectorAll(".sp-lyric-translation").forEach((el) => el.remove());
+        document.querySelectorAll(".sp-lyric-translation").forEach((el2) => el2.remove());
       } catch {
       }
     };
@@ -6722,9 +6722,9 @@ ${DISC}::after {
       if (next === "off") stop3();
       else {
         try {
-          document.querySelectorAll(".sp-lyric-translation").forEach((el) => {
-            delete el.dataset.translated;
-            delete el.dataset.translating;
+          document.querySelectorAll(".sp-lyric-translation").forEach((el2) => {
+            delete el2.dataset.translated;
+            delete el2.dataset.translating;
           });
         } catch {
         }
@@ -6755,7 +6755,7 @@ ${DISC}::after {
     const COVER_SLOT = ".main-nowPlayingView-canvasContainer";
     const CANVAS_VIDEO = ".main-nowPlayingView-canvasVisualEnhancement video";
     const COVER_CLASS = "glowify-npv-cover";
-    const STYLE_ID20 = "glowify-npv-cover-style";
+    const STYLE_ID21 = "glowify-npv-cover-style";
     function getMode() {
       return readLS(NPVC_MODE_KEY, NPVC_DEFAULTS.mode);
     }
@@ -6779,18 +6779,18 @@ ${DISC}::after {
     function removeCover() {
       const covers = document.querySelectorAll(`.${COVER_CLASS}:not(.is-leaving)`);
       if (covers.length === 0) return;
-      covers.forEach((el) => el.classList.add("is-leaving"));
+      covers.forEach((el2) => el2.classList.add("is-leaving"));
       setTimeout(() => {
-        covers.forEach((el) => el.remove());
-        if (!document.querySelector(`.${COVER_CLASS}`)) updateStyle(STYLE_ID20, "");
+        covers.forEach((el2) => el2.remove());
+        if (!document.querySelector(`.${COVER_CLASS}`)) updateStyle(STYLE_ID21, "");
       }, LEAVE_MS);
     }
     function placeCover(parent, mode) {
       if (!parent) return;
       const src = coverUrl();
       let cover2 = parent.querySelector(`:scope > .${COVER_CLASS}:not(.is-leaving)`);
-      document.querySelectorAll(`.${COVER_CLASS}`).forEach((el) => {
-        if (el !== cover2) el.remove();
+      document.querySelectorAll(`.${COVER_CLASS}`).forEach((el2) => {
+        if (el2 !== cover2) el2.remove();
       });
       if (!cover2) {
         cover2 = document.createElement("div");
@@ -6903,7 +6903,7 @@ ${CANVAS_VIDEO} { filter: blur(${getBlur()}px); }`;
       }
       const parent = mode === "trackInfo" ? document.querySelector(TITLE_BOX) : mode === "outsideTrackInfo" ? document.querySelector(TITLE_ROW) : document.querySelector(COVER_SLOT);
       placeCover(parent, mode);
-      updateStyle(STYLE_ID20, css(mode));
+      updateStyle(STYLE_ID21, css(mode));
     }
     (async () => {
       while (typeof host.Player?.on !== "function") await sleep(300);
@@ -6923,8 +6923,8 @@ ${CANVAS_VIDEO} { filter: blur(${getBlur()}px); }`;
   // src/settings/features/actionBarBox.ts
   var STYLE_ID6 = "glowify-action-bar-box-style";
   var ACTION_BAR = ".main-actionBar-ActionBar";
-  function updateActionBarBoxCss(show) {
-    const css = show ? "" : `${ACTION_BAR} { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }`;
+  function updateActionBarBoxCss(show2) {
+    const css = show2 ? "" : `${ACTION_BAR} { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }`;
     updateStyle(STYLE_ID6, css);
   }
   function applyActionBarBox(mode) {
@@ -7217,8 +7217,8 @@ ${CANVAS_VIDEO} { filter: blur(${getBlur()}px); }`;
   // src/settings/features/playlistHeader.ts
   var STYLE_ID12 = "glowify-playlist-header-style";
   var HEADER = ".main-entityHeader-container";
-  function updatePlaylistHeaderCss(show) {
-    const css = show ? "" : `${HEADER} { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }`;
+  function updatePlaylistHeaderCss(show2) {
+    const css = show2 ? "" : `${HEADER} { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; box-shadow: none !important; }`;
     updateStyle(STYLE_ID12, css);
   }
   function applyPlaylistHeader(mode) {
@@ -7389,13 +7389,13 @@ ${eachTransport(" svg")}, ${eachTransport(" path")} { fill: currentColor !import
   var PRESS_GRACE_MS2 = 500;
   var RECONCILE_MS = 650;
   function setPlayingState(icon2, playing2) {
-    const el = icon2;
-    const pressedAt2 = Number(el.dataset.glowifyPressed || 0);
+    const el2 = icon2;
+    const pressedAt2 = Number(el2.dataset.glowifyPressed || 0);
     if (pressedAt2) {
       if (icon2.classList.contains(PLAYING) !== playing2 && performance.now() - pressedAt2 < PRESS_GRACE_MS2) {
         return;
       }
-      delete el.dataset.glowifyPressed;
+      delete el2.dataset.glowifyPressed;
     }
     icon2.classList.toggle(PLAYING, playing2);
   }
@@ -7578,8 +7578,8 @@ ${LINES_ROOT} ${LINE}:not(${EMPTY_LINE}) { margin-bottom: ${margin}px; }` : "";
   var fitTimer = 0;
   var observer = null;
   var watched = null;
-  function scrollerOf(el) {
-    for (let node = el.parentElement; node; node = node.parentElement) {
+  function scrollerOf(el2) {
+    for (let node = el2.parentElement; node; node = node.parentElement) {
       const overflow = getComputedStyle(node).overflowY;
       if (overflow === "auto" || overflow === "scroll") return node;
     }
@@ -7624,14 +7624,14 @@ ${LINES_ROOT} ${LINE}:not(${EMPTY_LINE}) { margin-bottom: ${margin}px; }` : "";
     return mode === "custom" || mode === "default" ? mode : "fit";
   }
   function apply() {
-    const show = readLS(LYRICS_CARD_SHOW_KEY, "on") === "on";
+    const show2 = readLS(LYRICS_CARD_SHOW_KEY, "on") === "on";
     const mode = getLyricsCardHeightMode();
     let css = "";
-    if (!show) css = `${CARD} { display: none !important; }`;
+    if (!show2) css = `${CARD} { display: none !important; }`;
     else if (mode === "custom") css = `:root ${SIZED} { max-height: ${readNum(LYRICS_CARD_HEIGHT_KEY, LYRICS_CARD_HEIGHT_DEFAULT)}px; }`;
     else if (mode === "fit") css = `:root ${EXPANDED} { max-height: var(${FIT_VAR}, ${LYRICS_CARD_HEIGHT_DEFAULT}px); }`;
     updateStyle("glowify-lyrics-card", css);
-    if (show && mode === "fit") startFit();
+    if (show2 && mode === "fit") startFit();
     else stopFit();
   }
   function setLyricsCardShown(on) {
@@ -7734,8 +7734,8 @@ ${LINES_ROOT} ${LINE}:not(${EMPTY_LINE}) { margin-bottom: ${margin}px; }` : "";
   // src/settings/features/connectBar.ts
   var STYLE_ID16 = "glowify-connect-bar-style";
   var CONNECT_BAR_KEY = "glowify-connect-bar";
-  function updateConnectBarCss(show) {
-    updateStyle(STYLE_ID16, show ? "" : ".main-connectBar-connectBar { display: none !important; }");
+  function updateConnectBarCss(show2) {
+    updateStyle(STYLE_ID16, show2 ? "" : ".main-connectBar-connectBar { display: none !important; }");
   }
   function applyConnectBar(mode) {
     const m2 = mode === "show" ? "show" : "hide";
@@ -8118,12 +8118,12 @@ ${HOME_SHORTCUT}:hover [data-glowify-home-visualizer] {
     bar.dataset.fullH = String(fullH);
     const centre = fullH / 2;
     const piece = (kind, top, height, radius) => {
-      const el = document.createElement("span");
-      el.className = `glowify-eq-part glowify-eq-part--${kind}`;
-      el.style.top = top + "px";
-      el.style.height = height + "px";
-      el.style.borderRadius = radius;
-      return el;
+      const el2 = document.createElement("span");
+      el2.className = `glowify-eq-part glowify-eq-part--${kind}`;
+      el2.style.top = top + "px";
+      el2.style.height = height + "px";
+      el2.style.borderRadius = radius;
+      return el2;
     };
     const r = BAR_RADIUS;
     bar.append(
@@ -9189,9 +9189,19 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
       -ms-overflow-style: none;
     }
     .glowifySectionNav::-webkit-scrollbar { width: 0; height: 0; display: none; }
+    @property --glowify-nav-fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+    @property --glowify-nav-fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+    .glowifySectionNav {
+      -webkit-mask-image: linear-gradient(to right, transparent calc(var(--glowify-nav-fade-l) * 0.6), #000 var(--glowify-nav-fade-l), #000 calc(100% - var(--glowify-nav-fade-r)), transparent calc(100% - var(--glowify-nav-fade-r) * 0.6));
+      mask-image: linear-gradient(to right, transparent calc(var(--glowify-nav-fade-l) * 0.6), #000 var(--glowify-nav-fade-l), #000 calc(100% - var(--glowify-nav-fade-r)), transparent calc(100% - var(--glowify-nav-fade-r) * 0.6));
+      transition: --glowify-nav-fade-l 0.3s ease, --glowify-nav-fade-r 0.3s ease;
+    }
+    .glowifySectionNavWrap.hasStart .glowifySectionNav { --glowify-nav-fade-l: 64px; }
+    .glowifySectionNavWrap.hasEnd .glowifySectionNav { --glowify-nav-fade-r: 64px; }
     .glowifySectionNavScrollBtn {
-      position: fixed;
-      z-index: 1000002;
+      position: absolute;
+      z-index: 2;
+      top: 10px;
       width: 30px;
       height: 28px;
       padding: 0;
@@ -9206,8 +9216,11 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
       box-shadow: var(--glowify-shadow);
       outline: var(--glowify-outline, none) !important;
       line-height: 1;
-      transition: transform 0.28s cubic-bezier(0.3, 2.25, 0.32, 1), box-shadow 0.28s ease, background-color 0.2s ease;
+      transition: transform 0.28s cubic-bezier(0.3, 2.25, 0.32, 1), box-shadow 0.28s ease, background-color 0.2s ease, opacity 0.25s ease;
     }
+    .glowifySectionNavScrollBtn.isLeft { left: 6px; }
+    .glowifySectionNavScrollBtn.isRight { right: 6px; }
+    .glowifySectionNavScrollBtn.isHidden { opacity: 0; transform: scale(0.7); pointer-events: none; }
     .glowifySectionNavScrollBtn svg {
       display: block;
       width: 14px;
@@ -10104,13 +10117,13 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
       }
       const id = requestAnimationFrame(() => {
         setReady(true);
-        const el = listRef.current;
-        if (!el) return;
-        const height = el.clientHeight;
+        const el2 = listRef.current;
+        if (!el2) return;
+        const height = el2.clientHeight;
         setViewportHeight(height);
         const index = rows.findIndex((f2) => f2.family === props.value);
         const top = index > 0 ? Math.max(0, index * ROW_HEIGHT - height / 2 + ROW_HEIGHT / 2) : 0;
-        el.scrollTop = top;
+        el2.scrollTop = top;
         setScrollTop(top);
       });
       return () => cancelAnimationFrame(id);
@@ -10165,9 +10178,9 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
       if (open && ready) loadFontPreviews(windowRows.map((f2) => f2.family));
     }, [open, ready, first, last2, query, category]);
     const onListScroll = (e) => {
-      const el = e.currentTarget;
-      setScrollTop(el.scrollTop);
-      if (el.clientHeight !== viewportHeight) setViewportHeight(el.clientHeight);
+      const el2 = e.currentTarget;
+      setScrollTop(el2.scrollTop);
+      if (el2.clientHeight !== viewportHeight) setViewportHeight(el2.clientHeight);
     };
     const pick = (family) => {
       requestClose();
@@ -10301,11 +10314,11 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
             return;
           }
           const tiles = Array.from(grid.querySelectorAll(".glowifyLibraryTile"));
-          const current = tiles.filter((el) => el.dataset.id === hoverRef.current);
-          for (const el of [...current, ...tiles]) {
-            const r = el.getBoundingClientRect();
+          const current = tiles.filter((el2) => el2.dataset.id === hoverRef.current);
+          for (const el2 of [...current, ...tiles]) {
+            const r = el2.getBoundingClientRect();
             if (!inside(r)) continue;
-            setHover({ id: el.dataset.id, top: r.top, right: r.right });
+            setHover({ id: el2.dataset.id, top: r.top, right: r.right });
             return;
           }
           setHover(null);
@@ -10419,12 +10432,12 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
     const tree = /* @__PURE__ */ React.createElement(React.Fragment, null, modal, removeButton);
     return ReactDOM?.createPortal ? ReactDOM.createPortal(tree, document.body) : tree;
   }
-  function layoutRect(el) {
-    const r = el.getBoundingClientRect();
+  function layoutRect(el2) {
+    const r = el2.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
-    const w2 = el.offsetWidth;
-    const h2 = el.offsetHeight;
+    const w2 = el2.offsetWidth;
+    const h2 = el2.offsetHeight;
     return { left: cx - w2 / 2, right: cx + w2 / 2, top: cy - h2 / 2, bottom: cy + h2 / 2, width: w2, height: h2 };
   }
   function Select(props) {
@@ -10858,9 +10871,9 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
       }
     };
     const computePos = () => {
-      const el = wrapRef.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
+      const el2 = wrapRef.current;
+      if (!el2) return;
+      const r = el2.getBoundingClientRect();
       let left = r.left + r.width / 2;
       let top = r.bottom + 6;
       if (top + 40 > window.innerHeight - 4) top = r.top - 40 - 6;
@@ -11124,9 +11137,6 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
     const bodyRef = React.useRef(null);
     const sectionNavRef = React.useRef(null);
     const [sectionNavScroll, setSectionNavScroll] = React.useState({ left: false, right: false });
-    const [sectionNavControls, setSectionNavControls] = React.useState(null);
-    const [sectionNavControlsReady, setSectionNavControlsReady] = React.useState(false);
-    const useLayout = React.useLayoutEffect || React.useEffect;
     const jumpToSection = (id) => {
       const target = document.getElementById("glowify-sec-" + id);
       const body = target?.closest(".glowifySettingsBody");
@@ -11140,67 +11150,26 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
       const maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
       const left = nav.scrollLeft > 1;
       const right = nav.scrollLeft < maxScroll - 1;
-      const rect = nav.getBoundingClientRect();
-      const nextControls = {
-        top: Math.round(rect.top + 10),
-        left: Math.round(rect.left + 12),
-        right: Math.round(window.innerWidth - rect.right + 12)
-      };
       setSectionNavScroll((current) => current.left === left && current.right === right ? current : { left, right });
-      setSectionNavControls((current) => current && current.top === nextControls.top && current.left === nextControls.left && current.right === nextControls.right ? current : nextControls);
     };
     const scrollSectionNav = (direction) => {
       const nav = sectionNavRef.current;
       if (!nav) return;
       nav.scrollBy({ left: direction * Math.max(120, nav.clientWidth * 0.72), behavior: "smooth" });
     };
-    useLayout(() => {
+    React.useEffect(() => {
       const nav = sectionNavRef.current;
       if (!nav) return;
-      let raf = 0;
-      let readyTimer = 0;
-      const startedAt = performance.now();
-      const overlay = nav.closest?.("#glowify-settings-react-overlay");
-      const panel = nav.closest?.(".glowifySettingsPanel");
-      const isClosing = () => !!overlay?.classList.contains("overlay-closing");
-      const trackOpeningPosition = () => {
-        if (isClosing()) return;
-        updateSectionNavScroll();
-        if (performance.now() - startedAt < 650) {
-          raf = requestAnimationFrame(trackOpeningPosition);
-        }
-      };
-      const showControlsAfterIntro = () => {
-        if (isClosing()) return;
-        updateSectionNavScroll();
-        requestAnimationFrame(() => {
-          if (!isClosing()) {
-            updateSectionNavScroll();
-            setSectionNavControlsReady(true);
-          }
-        });
-      };
-      const onPanelTransitionEnd = (e) => {
-        if (e.target === panel && e.propertyName === "transform") showControlsAfterIntro();
-      };
-      setSectionNavControlsReady(false);
       updateSectionNavScroll();
-      raf = requestAnimationFrame(trackOpeningPosition);
-      panel?.addEventListener("transitionend", onPanelTransitionEnd);
-      readyTimer = window.setTimeout(showControlsAfterIntro, 430);
+      const observer3 = new ResizeObserver(updateSectionNavScroll);
+      observer3.observe(nav);
+      Array.from(nav.children).forEach((child) => observer3.observe(child));
       nav.addEventListener("scroll", updateSectionNavScroll, { passive: true });
-      window.addEventListener("resize", updateSectionNavScroll);
       return () => {
-        cancelAnimationFrame(raf);
-        window.clearTimeout(readyTimer);
-        panel?.removeEventListener("transitionend", onPanelTransitionEnd);
+        observer3.disconnect();
         nav.removeEventListener("scroll", updateSectionNavScroll);
-        window.removeEventListener("resize", updateSectionNavScroll);
       };
     }, []);
-    React.useEffect(() => {
-      updateSectionNavScroll();
-    });
     React.useEffect(() => {
       const body = bodyRef.current;
       if (!body) return;
@@ -11237,41 +11206,6 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
       transparent: "Window Controls",
       config: "Config"
     };
-    const sectionNavScrollControls = sectionNavControlsReady && sectionNavControls && ReactDOM?.createPortal ? /* @__PURE__ */ React.createElement(React.Fragment, null, sectionNavScroll.left && ReactDOM.createPortal(
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          role: "button",
-          tabIndex: 0,
-          className: "glowifySectionNavScrollBtn isLeft",
-          "aria-label": t.aria?.scrollSectionsLeft || "Scroll sections left",
-          style: { top: `${sectionNavControls.top}px`, left: `${sectionNavControls.left}px` },
-          onClick: () => scrollSectionNav(-1),
-          onKeyDown: (e) => {
-            if (e.key === "Enter" || e.key === " ") scrollSectionNav(-1);
-          }
-        },
-        /* @__PURE__ */ React.createElement("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("path", { d: "M15 5 8 12l7 7" }))
-      ),
-      document.body
-    ), sectionNavScroll.right && ReactDOM.createPortal(
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          role: "button",
-          tabIndex: 0,
-          className: "glowifySectionNavScrollBtn isRight",
-          "aria-label": t.aria?.scrollSectionsRight || "Scroll sections right",
-          style: { top: `${sectionNavControls.top}px`, right: `${sectionNavControls.right}px` },
-          onClick: () => scrollSectionNav(1),
-          onKeyDown: (e) => {
-            if (e.key === "Enter" || e.key === " ") scrollSectionNav(1);
-          }
-        },
-        /* @__PURE__ */ React.createElement("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("path", { d: "M9 5l7 7-7 7" }))
-      ),
-      document.body
-    )) : null;
     const [accentMode, setAccentMode] = React.useState(readLS("glowify-accent-mode", "dynamic"));
     const [accentSource, setAccentSource] = React.useState(readLS("glowify-accent-source", "background"));
     const [accentColor, setAccentColor] = React.useState(readLS("glowify-custom-color", "#1DB954"));
@@ -11776,7 +11710,7 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
         onChange: (e) => setSearchQuery(e.target.value),
         spellCheck: false
       }
-    ), /* @__PURE__ */ React.createElement("div", { className: "glowifySectionNavWrap" }, /* @__PURE__ */ React.createElement("div", { className: "glowifySectionNav", ref: sectionNavRef }, [
+    ), /* @__PURE__ */ React.createElement("div", { className: `glowifySectionNavWrap${sectionNavScroll.left ? " hasStart" : ""}${sectionNavScroll.right ? " hasEnd" : ""}` }, /* @__PURE__ */ React.createElement("div", { className: "glowifySectionNav", ref: sectionNavRef }, [
       { id: "language", title: titles.language || "Language" },
       { id: "accent", title: titles.accent },
       { id: "glow", title: titles.glow || "Glow" },
@@ -11799,7 +11733,21 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
         onClick: () => jumpToSection(s2.id)
       },
       s2.title
-    ))))), sectionNavScrollControls, /* @__PURE__ */ React.createElement("div", { className: "glowifySettingsBody", ref: bodyRef }, /* @__PURE__ */ React.createElement(Section, { id: "glowify-sec-language", title: titles.language || "Language" }, /* @__PURE__ */ React.createElement("div", { className: "glowifyRow" }, /* @__PURE__ */ React.createElement("div", { className: "glowifyLabel" }, t.language || "Language:", /* @__PURE__ */ React.createElement(HelpTip, { text: tips.language })), /* @__PURE__ */ React.createElement(
+    ))), ["left", "right"].map((side) => /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        key: side,
+        role: "button",
+        tabIndex: sectionNavScroll[side] ? 0 : -1,
+        className: `glowifySectionNavScrollBtn ${side === "left" ? "isLeft" : "isRight"}${sectionNavScroll[side] ? "" : " isHidden"}`,
+        "aria-label": side === "left" ? t.aria?.scrollSectionsLeft || "Scroll sections left" : t.aria?.scrollSectionsRight || "Scroll sections right",
+        onClick: () => scrollSectionNav(side === "left" ? -1 : 1),
+        onKeyDown: (e) => {
+          if (e.key === "Enter" || e.key === " ") scrollSectionNav(side === "left" ? -1 : 1);
+        }
+      },
+      /* @__PURE__ */ React.createElement("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("path", { d: side === "left" ? "M15 5 8 12l7 7" : "M9 5l7 7-7 7" }))
+    )))), /* @__PURE__ */ React.createElement("div", { className: "glowifySettingsBody", ref: bodyRef }, /* @__PURE__ */ React.createElement(Section, { id: "glowify-sec-language", title: titles.language || "Language" }, /* @__PURE__ */ React.createElement("div", { className: "glowifyRow" }, /* @__PURE__ */ React.createElement("div", { className: "glowifyLabel" }, t.language || "Language:", /* @__PURE__ */ React.createElement(HelpTip, { text: tips.language })), /* @__PURE__ */ React.createElement(
       Select,
       {
         value: languageMode === "auto" ? "auto" : "custom",
@@ -12523,11 +12471,11 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
   var OVERLAY_ID = "glowify-settings-react-overlay";
   var FLOATING_SETTINGS_SELECTOR = "body > .glowifyTooltipPopup, body > .glowifySectionNavScrollBtn";
   function removeFloatingSettingsElements() {
-    document.querySelectorAll(FLOATING_SETTINGS_SELECTOR).forEach((el) => el.remove());
+    document.querySelectorAll(FLOATING_SETTINGS_SELECTOR).forEach((el2) => el2.remove());
   }
   function hideFloatingSettingsElements() {
-    document.querySelectorAll(FLOATING_SETTINGS_SELECTOR).forEach((el) => {
-      el.style.display = "none";
+    document.querySelectorAll(FLOATING_SETTINGS_SELECTOR).forEach((el2) => {
+      el2.style.display = "none";
     });
   }
   function createOverlay(onBackgroundClick) {
@@ -12719,7 +12667,7 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
   var isWindows = /Windows/.test(navigator.userAgent);
   var CONTROL = "sp://messages/v1/container/control";
   var STATES = { 1: "normal", 2: "maximized", 3: "minimized", 4: "hidden" };
-  var CODES = { normal: 1, maximized: 2, minimized: 3 };
+  var CODES = { normal: 1, maximized: 2, minimized: 3, hidden: 4 };
   var SEEK_STEP = 5e3;
   var controlSubs = /* @__PURE__ */ new Map();
   var GLYPHS = {
@@ -12976,7 +12924,7 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
     }
     return null;
   }
-  var isEditable = (el) => !!el && (el.isContentEditable || /^(INPUT|TEXTAREA)$/.test(el.tagName));
+  var isEditable = (el2) => !!el2 && (el2.isContentEditable || /^(INPUT|TEXTAREA)$/.test(el2.tagName));
   var shortcut = (combo) => () => host.Mousetrap?.trigger(combo);
   var dispatch = (type) => () => findStore()?.dispatch({ type });
   function edit(command, combo) {
@@ -13043,7 +12991,14 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
   var Window = {
     minimize: () => setState(CODES.minimized),
     toggleMaximize: () => setState(state === "maximized" ? CODES.normal : CODES.maximized),
-    close: () => windowClient()?.closeWindow({})
+    close: async () => {
+      let minimize = false;
+      try {
+        minimize = !!await host.Platform?.SettingsAPI?.startupBehaviour?.closeToTray?.getValue?.();
+      } catch {
+      }
+      return minimize ? setState(CODES.hidden) : windowClient()?.closeWindow({});
+    }
   };
   function button(kind, text, onClick) {
     const b2 = document.createElement("button");
@@ -13242,10 +13197,10 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
     return element2;
   }
   function mount3(target, anchor) {
-    const ReactDOM2 = host.ReactDOM;
+    const ReactDOM3 = host.ReactDOM;
     const node = withSpotifyContexts(anchor, host.React.createElement(AppMenu));
-    if (typeof ReactDOM2.createRoot === "function") ReactDOM2.createRoot(target).render(node);
-    else ReactDOM2.render(node, target);
+    if (typeof ReactDOM3.createRoot === "function") ReactDOM3.createRoot(target).render(node);
+    else ReactDOM3.render(node, target);
   }
   function placeMenu() {
     if (!menuHost) return;
@@ -13293,13 +13248,13 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
     const proto = nativeApi && Object.getPrototypeOf(nativeApi);
     if (typeof proto?.setWindowButtonsVisibility === "function") {
       nativeSet = proto.setWindowButtonsVisibility;
-      proto.setWindowButtonsVisibility = function(show) {
-        spotifyShows = !!show;
+      proto.setWindowButtonsVisibility = function(show2) {
+        spotifyShows = !!show2;
         if (custom) {
           render2();
           return Promise.resolve();
         }
-        return nativeSet.call(this, show);
+        return nativeSet.call(this, show2);
       };
     }
     uiClient = nativeApi?._updateUiClient;
@@ -13333,11 +13288,227 @@ html.glowify-glow-disabled .${GLOW_CLASS} {
     enable();
   }
 
+  // src/versionNotice.ts
+  var MIN_SPOTIFY = "1.3.14";
+  var DISMISS_KEY = "glowify-version-notice-dismissed";
+  var STYLE_ID20 = "glowify-version-notice-style";
+  var SHOW_DELAY_MS = 2500;
+  var COPY = {
+    en: {
+      title: "Your Spotify version is too old",
+      body: "Glowify needs Spotify {min} or newer, but you are on {current}. Some parts of the theme may look broken until you update.",
+      how: 'Spotify updates itself on its next start, unless you blocked updates. In that case unblock them and update. Run "spicetify backup apply" afterwards so Spicetify is applied again.',
+      later: "Remind me later",
+      dismiss: "Don't show again"
+    },
+    de: {
+      title: "Deine Spotify-Version ist zu alt",
+      body: "Glowify braucht Spotify {min} oder neuer, du hast {current}. Bis du updatest, k\xF6nnen Teile des Themes kaputt aussehen.",
+      how: 'Spotify updatet sich beim n\xE4chsten Start selbst, au\xDFer du hast Updates blockiert. Dann heb die Sperre auf und update. F\xFChre danach "spicetify backup apply" aus, damit Spicetify wieder drauf ist.',
+      later: "Sp\xE4ter erinnern",
+      dismiss: "Nicht mehr anzeigen"
+    },
+    ru: {
+      title: "\u0412\u0430\u0448\u0430 \u0432\u0435\u0440\u0441\u0438\u044F Spotify \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0441\u0442\u0430\u0440\u0430\u044F",
+      body: "\u0414\u043B\u044F Glowify \u043D\u0443\u0436\u0435\u043D Spotify {min} \u0438\u043B\u0438 \u043D\u043E\u0432\u0435\u0435, \u0430 \u0443 \u0432\u0430\u0441 {current}. \u041F\u043E\u043A\u0430 \u0432\u044B \u043D\u0435 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0435\u0441\u044C, \u043D\u0435\u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0447\u0430\u0441\u0442\u0438 \u0442\u0435\u043C\u044B \u043C\u043E\u0433\u0443\u0442 \u0432\u044B\u0433\u043B\u044F\u0434\u0435\u0442\u044C \u0441\u043B\u043E\u043C\u0430\u043D\u043D\u044B\u043C\u0438.",
+      how: 'Spotify \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0441\u044F \u0441\u0430\u043C \u043F\u0440\u0438 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u043C \u0437\u0430\u043F\u0443\u0441\u043A\u0435, \u0435\u0441\u043B\u0438 \u0432\u044B \u043D\u0435 \u0437\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u043B\u0438 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F. \u0415\u0441\u043B\u0438 \u0437\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u043B\u0438, \u0440\u0430\u0437\u0431\u043B\u043E\u043A\u0438\u0440\u0443\u0439\u0442\u0435 \u0438\u0445 \u0438 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0435\u0441\u044C. \u041F\u043E\u0441\u043B\u0435 \u044D\u0442\u043E\u0433\u043E \u0432\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u0435 "spicetify backup apply", \u0447\u0442\u043E\u0431\u044B \u0441\u043D\u043E\u0432\u0430 \u043F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C Spicetify.',
+      later: "\u041D\u0430\u043F\u043E\u043C\u043D\u0438\u0442\u044C \u043F\u043E\u0437\u0436\u0435",
+      dismiss: "\u0411\u043E\u043B\u044C\u0448\u0435 \u043D\u0435 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C"
+    },
+    es: {
+      title: "Tu versi\xF3n de Spotify es demasiado antigua",
+      body: "Glowify necesita Spotify {min} o posterior, pero tienes {current}. Algunas partes del tema pueden verse rotas hasta que actualices.",
+      how: 'Spotify se actualiza solo en el pr\xF3ximo inicio, salvo que hayas bloqueado las actualizaciones. En ese caso, desbloqu\xE9alas y actualiza. Despu\xE9s ejecuta "spicetify backup apply" para volver a aplicar Spicetify.',
+      later: "Record\xE1rmelo m\xE1s tarde",
+      dismiss: "No volver a mostrar"
+    },
+    pt: {
+      title: "Sua vers\xE3o do Spotify \xE9 muito antiga",
+      body: "O Glowify precisa do Spotify {min} ou mais recente, mas voc\xEA est\xE1 no {current}. Algumas partes do tema podem parecer quebradas at\xE9 voc\xEA atualizar.",
+      how: 'O Spotify se atualiza sozinho na pr\xF3xima vez que abrir, a menos que voc\xEA tenha bloqueado as atualiza\xE7\xF5es. Nesse caso, desbloqueie e atualize. Depois rode "spicetify backup apply" para aplicar o Spicetify de novo.',
+      later: "Lembrar depois",
+      dismiss: "N\xE3o mostrar novamente"
+    },
+    tr: {
+      title: "Spotify s\xFCr\xFCm\xFCn \xE7ok eski",
+      body: "Glowify i\xE7in Spotify {min} veya daha yenisi gerekiyor, sende {current} var. G\xFCncelleyene kadar teman\u0131n baz\u0131 k\u0131s\u0131mlar\u0131 bozuk g\xF6r\xFCnebilir.",
+      how: `G\xFCncellemeleri engellemediysen Spotify bir sonraki a\xE7\u0131l\u0131\u015Fta kendini g\xFCnceller. Engellediysen engeli kald\u0131r\u0131p g\xFCncelle. Ard\u0131ndan Spicetify'\u0131 tekrar uygulamak i\xE7in "spicetify backup apply" komutunu \xE7al\u0131\u015Ft\u0131r.`,
+      later: "Sonra hat\u0131rlat",
+      dismiss: "Bir daha g\xF6sterme"
+    },
+    hi: {
+      title: "\u0906\u092A\u0915\u093E Spotify \u0935\u0930\u094D\u091C\u093C\u0928 \u092C\u0939\u0941\u0924 \u092A\u0941\u0930\u093E\u0928\u093E \u0939\u0948",
+      body: "Glowify \u0915\u0947 \u0932\u093F\u090F Spotify {min} \u092F\u093E \u0928\u092F\u093E \u091A\u093E\u0939\u093F\u090F, \u0932\u0947\u0915\u093F\u0928 \u0906\u092A\u0915\u0947 \u092A\u093E\u0938 {current} \u0939\u0948\u0964 \u0905\u092A\u0921\u0947\u091F \u0915\u0930\u0928\u0947 \u0924\u0915 \u0925\u0940\u092E \u0915\u0947 \u0915\u0941\u091B \u0939\u093F\u0938\u094D\u0938\u0947 \u091F\u0942\u091F\u0947 \u0939\u0941\u090F \u0926\u093F\u0916 \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964",
+      how: 'Spotify \u0905\u0917\u0932\u0940 \u092C\u093E\u0930 \u0936\u0941\u0930\u0942 \u0939\u094B\u0928\u0947 \u092A\u0930 \u0916\u0941\u0926 \u0905\u092A\u0921\u0947\u091F \u0939\u094B \u091C\u093E\u0924\u093E \u0939\u0948, \u091C\u092C \u0924\u0915 \u0906\u092A\u0928\u0947 \u0905\u092A\u0921\u0947\u091F \u092C\u094D\u0932\u0949\u0915 \u0928 \u0915\u093F\u090F \u0939\u094B\u0902\u0964 \u0910\u0938\u093E \u0939\u0948 \u0924\u094B \u0909\u0928\u094D\u0939\u0947\u0902 \u0905\u0928\u092C\u094D\u0932\u0949\u0915 \u0915\u0930\u0947\u0902 \u0914\u0930 \u0905\u092A\u0921\u0947\u091F \u0915\u0930\u0947\u0902\u0964 \u0909\u0938\u0915\u0947 \u092C\u093E\u0926 Spicetify \u0915\u094B \u092B\u093F\u0930 \u0938\u0947 \u0932\u093E\u0917\u0942 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F "spicetify backup apply" \u091A\u0932\u093E\u090F\u0901\u0964',
+      later: "\u092C\u093E\u0926 \u092E\u0947\u0902 \u092F\u093E\u0926 \u0926\u093F\u0932\u093E\u090F\u0901",
+      dismiss: "\u092B\u093F\u0930 \u0938\u0947 \u0928 \u0926\u093F\u0916\u093E\u090F\u0901"
+    },
+    sv: {
+      title: "Din Spotify-version \xE4r f\xF6r gammal",
+      body: "Glowify kr\xE4ver Spotify {min} eller nyare, men du har {current}. Vissa delar av temat kan se trasiga ut tills du uppdaterar.",
+      how: 'Spotify uppdaterar sig sj\xE4lv vid n\xE4sta start, om du inte har blockerat uppdateringar. Avblockera dem i s\xE5 fall och uppdatera. K\xF6r sedan "spicetify backup apply" s\xE5 att Spicetify till\xE4mpas igen.',
+      later: "P\xE5minn mig senare",
+      dismiss: "Visa inte igen"
+    },
+    ja: {
+      title: "Spotify\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\u304C\u53E4\u3059\u304E\u307E\u3059",
+      body: "Glowify\u306B\u306FSpotify {min}\u4EE5\u964D\u304C\u5FC5\u8981\u3067\u3059\u304C\u3001\u73FE\u5728\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\u306F{current}\u3067\u3059\u3002\u30A2\u30C3\u30D7\u30C7\u30FC\u30C8\u3059\u308B\u307E\u3067\u3001\u30C6\u30FC\u30DE\u306E\u4E00\u90E8\u304C\u5D29\u308C\u3066\u8868\u793A\u3055\u308C\u308B\u3053\u3068\u304C\u3042\u308A\u307E\u3059\u3002",
+      how: "Spotify\u306F\u6B21\u56DE\u8D77\u52D5\u6642\u306B\u81EA\u52D5\u3067\u30A2\u30C3\u30D7\u30C7\u30FC\u30C8\u3055\u308C\u307E\u3059\u3002\u30A2\u30C3\u30D7\u30C7\u30FC\u30C8\u3092\u30D6\u30ED\u30C3\u30AF\u3057\u3066\u3044\u308B\u5834\u5408\u306F\u3001\u30D6\u30ED\u30C3\u30AF\u3092\u89E3\u9664\u3057\u3066\u304B\u3089\u30A2\u30C3\u30D7\u30C7\u30FC\u30C8\u3057\u3066\u304F\u3060\u3055\u3044\u3002\u305D\u306E\u5F8C\u300Cspicetify backup apply\u300D\u3092\u5B9F\u884C\u3057\u3066Spicetify\u3092\u518D\u9069\u7528\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+      later: "\u5F8C\u3067\u901A\u77E5",
+      dismiss: "\u4ECA\u5F8C\u8868\u793A\u3057\u306A\u3044"
+    },
+    zh: {
+      title: "\u4F60\u7684 Spotify \u7248\u672C\u592A\u65E7\u4E86",
+      body: "Glowify \u9700\u8981 Spotify {min} \u6216\u66F4\u9AD8\u7248\u672C\uFF0C\u4F46\u4F60\u5F53\u524D\u662F {current}\u3002\u5728\u66F4\u65B0\u4E4B\u524D\uFF0C\u4E3B\u9898\u7684\u67D0\u4E9B\u90E8\u5206\u53EF\u80FD\u663E\u793A\u5F02\u5E38\u3002",
+      how: 'Spotify \u4F1A\u5728\u4E0B\u6B21\u542F\u52A8\u65F6\u81EA\u52A8\u66F4\u65B0\uFF0C\u9664\u975E\u4F60\u5C4F\u853D\u4E86\u66F4\u65B0\u3002\u5982\u679C\u662F\u8FD9\u6837\uFF0C\u8BF7\u5148\u89E3\u9664\u5C4F\u853D\u518D\u66F4\u65B0\u3002\u4E4B\u540E\u8FD0\u884C "spicetify backup apply" \u91CD\u65B0\u5E94\u7528 Spicetify\u3002',
+      later: "\u7A0D\u540E\u63D0\u9192",
+      dismiss: "\u4E0D\u518D\u663E\u793A"
+    },
+    ko: {
+      title: "Spotify \uBC84\uC804\uC774 \uB108\uBB34 \uC624\uB798\uB418\uC5C8\uC2B5\uB2C8\uB2E4",
+      body: "Glowify\uC5D0\uB294 Spotify {min} \uC774\uC0C1\uC774 \uD544\uC694\uD558\uC9C0\uB9CC \uD604\uC7AC \uBC84\uC804\uC740 {current}\uC785\uB2C8\uB2E4. \uC5C5\uB370\uC774\uD2B8\uD558\uAE30 \uC804\uAE4C\uC9C0 \uD14C\uB9C8 \uC77C\uBD80\uAC00 \uAE68\uC838 \uBCF4\uC77C \uC218 \uC788\uC2B5\uB2C8\uB2E4.",
+      how: '\uC5C5\uB370\uC774\uD2B8\uB97C \uCC28\uB2E8\uD558\uC9C0 \uC54A\uC558\uB2E4\uBA74 Spotify\uB294 \uB2E4\uC74C \uC2E4\uD589 \uC2DC \uC790\uB3D9\uC73C\uB85C \uC5C5\uB370\uC774\uD2B8\uB429\uB2C8\uB2E4. \uCC28\uB2E8\uD588\uB2E4\uBA74 \uCC28\uB2E8\uC744 \uD574\uC81C\uD55C \uB4A4 \uC5C5\uB370\uC774\uD2B8\uD558\uC138\uC694. \uADF8\uB7F0 \uB2E4\uC74C "spicetify backup apply"\uB97C \uC2E4\uD589\uD574 Spicetify\uB97C \uB2E4\uC2DC \uC801\uC6A9\uD558\uC138\uC694.',
+      later: "\uB098\uC911\uC5D0 \uC54C\uB9BC",
+      dismiss: "\uB2E4\uC2DC \uD45C\uC2DC \uC548 \uD568"
+    }
+  };
+  var CSS4 = `.glowifyVersionNotice {
+  position: fixed;
+  right: 24px;
+  bottom: 120px;
+  z-index: 2147483000;
+  width: min(340px, calc(100vw - 48px));
+  box-sizing: border-box;
+  padding: 18px;
+  border-radius: 20px;
+  color: #fff;
+  text-align: center;
+  background: transparent;
+  box-shadow: var(--glowify-shadow);
+  outline: var(--glowify-outline, none) !important;
+  backdrop-filter: blur(var(--glowify-backdrop-blur, 2rem)) brightness(0.8);
+  animation: glowifyVersionIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.glowifyVersionNotice.is-closing {
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+}
+.glowifyVersionNotice p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.75);
+}
+.glowifyVersionTitle {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.glowifyVersionActions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.glowifyVersionButton {
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  background: transparent;
+  box-shadow: var(--glowify-shadow);
+  outline: var(--glowify-outline, none) !important;
+  transition: transform 0.28s cubic-bezier(0.3, 2.25, 0.32, 1), background-color 0.2s ease;
+}
+.glowifyVersionButton.is-primary {
+  background-color: var(--glowify-accent, var(--spice-button, #1ed760));
+  color: var(--glowify-on-accent, #000);
+}
+.glowifyVersionButton:hover {
+  transform: scale(1.05);
+}
+.glowifyVersionButton:active {
+  transform: scale(0.95);
+}
+@keyframes glowifyVersionIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.92); }
+}`;
+  function spotifyVersion() {
+    return String(host.Platform?.version || "").match(/^\d+(?:\.\d+)*/)?.[0] ?? "";
+  }
+  function isOlder(version, min) {
+    const a = version.split(".").map(Number);
+    const b2 = min.split(".").map(Number);
+    for (let i2 = 0; i2 < Math.max(a.length, b2.length); i2++) {
+      const x = a[i2] ?? 0;
+      const y2 = b2[i2] ?? 0;
+      if (x !== y2) return x < y2;
+    }
+    return false;
+  }
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function show(version) {
+    if (document.querySelector(".glowifyVersionNotice")) return;
+    if (!document.getElementById(STYLE_ID20)) {
+      const style = document.createElement("style");
+      style.id = STYLE_ID20;
+      style.textContent = CSS4;
+      document.head.appendChild(style);
+    }
+    const t = COPY[getEffectiveLanguage()] ?? COPY.en;
+    const card = el("div", "glowifyVersionNotice");
+    card.setAttribute("role", "alert");
+    card.appendChild(el("div", "glowifyVersionTitle", t.title));
+    card.appendChild(el("p", "", t.body.replace("{min}", MIN_SPOTIFY).replace("{current}", version)));
+    card.appendChild(el("p", "", t.how));
+    const close = () => {
+      card.classList.add("is-closing");
+      window.setTimeout(() => card.remove(), 250);
+    };
+    const actions = el("div", "glowifyVersionActions");
+    const later = el("button", "glowifyVersionButton", t.later);
+    later.type = "button";
+    later.addEventListener("click", close);
+    const dismiss = el("button", "glowifyVersionButton is-primary", t.dismiss);
+    dismiss.type = "button";
+    dismiss.addEventListener("click", () => {
+      try {
+        localStorage.setItem(DISMISS_KEY, version);
+      } catch {
+      }
+      close();
+    });
+    actions.append(later, dismiss);
+    card.appendChild(actions);
+    document.body.appendChild(card);
+  }
+  function startVersionNotice() {
+    const version = spotifyVersion();
+    if (!version || !isOlder(version, MIN_SPOTIFY)) return;
+    try {
+      if (localStorage.getItem(DISMISS_KEY) === version) return;
+    } catch {
+    }
+    window.setTimeout(() => show(version), SHOW_DELAY_MS);
+  }
+
   // src/index.ts
   function boot() {
     startBackground();
     startPopupBounce();
     startWindowControls();
+    startVersionNotice();
     void startGlowifySettings();
   }
   function start3() {

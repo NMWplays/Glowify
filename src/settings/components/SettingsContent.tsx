@@ -103,10 +103,6 @@ export function SettingsContent(props: { onClose: () => void; artistCtrl: any })
   const bodyRef = React.useRef(null as any);
   const sectionNavRef = React.useRef(null as any);
   const [sectionNavScroll, setSectionNavScroll] = React.useState({ left: false, right: false });
-  const [sectionNavControls, setSectionNavControls] = React.useState(null as null | { top: number; left: number; right: number });
-  const [sectionNavControlsReady, setSectionNavControlsReady] = React.useState(false);
-  const useLayout = (React as any).useLayoutEffect || React.useEffect;
-
   const jumpToSection = (id: string) => {
     const target = document.getElementById("glowify-sec-" + id);
     const body = target?.closest(".glowifySettingsBody") as HTMLElement | null;
@@ -121,19 +117,8 @@ export function SettingsContent(props: { onClose: () => void; artistCtrl: any })
     const maxScroll = Math.max(0, nav.scrollWidth - nav.clientWidth);
     const left = nav.scrollLeft > 1;
     const right = nav.scrollLeft < maxScroll - 1;
-    const rect = nav.getBoundingClientRect();
-    const nextControls = {
-      top: Math.round(rect.top + 10),
-      left: Math.round(rect.left + 12),
-      right: Math.round(window.innerWidth - rect.right + 12)
-    };
     setSectionNavScroll((current: { left: boolean; right: boolean }) => (
       current.left === left && current.right === right ? current : { left, right }
-    ));
-    setSectionNavControls((current: null | { top: number; left: number; right: number }) => (
-      current && current.top === nextControls.top && current.left === nextControls.left && current.right === nextControls.right
-        ? current
-        : nextControls
     ));
   };
 
@@ -143,54 +128,19 @@ export function SettingsContent(props: { onClose: () => void; artistCtrl: any })
     nav.scrollBy({ left: direction * Math.max(120, nav.clientWidth * 0.72), behavior: "smooth" });
   };
 
-  useLayout(() => {
+  React.useEffect(() => {
     const nav = sectionNavRef.current as HTMLElement | null;
     if (!nav) return;
-    let raf = 0;
-    let readyTimer = 0;
-    const startedAt = performance.now();
-    const overlay = nav.closest?.("#glowify-settings-react-overlay") as HTMLElement | null;
-    const panel = nav.closest?.(".glowifySettingsPanel") as HTMLElement | null;
-    const isClosing = () => !!overlay?.classList.contains("overlay-closing");
-    const trackOpeningPosition = () => {
-      if (isClosing()) return;
-      updateSectionNavScroll();
-      if (performance.now() - startedAt < 650) {
-        raf = requestAnimationFrame(trackOpeningPosition);
-      }
-    };
-    const showControlsAfterIntro = () => {
-      if (isClosing()) return;
-      updateSectionNavScroll();
-      requestAnimationFrame(() => {
-        if (!isClosing()) {
-          updateSectionNavScroll();
-          setSectionNavControlsReady(true);
-        }
-      });
-    };
-    const onPanelTransitionEnd = (e: any) => {
-      if (e.target === panel && e.propertyName === "transform") showControlsAfterIntro();
-    };
-    setSectionNavControlsReady(false);
     updateSectionNavScroll();
-    raf = requestAnimationFrame(trackOpeningPosition);
-    panel?.addEventListener("transitionend", onPanelTransitionEnd);
-    readyTimer = window.setTimeout(showControlsAfterIntro, 430);
+    const observer = new ResizeObserver(updateSectionNavScroll);
+    observer.observe(nav);
+    Array.from(nav.children).forEach((child) => observer.observe(child as Element));
     nav.addEventListener("scroll", updateSectionNavScroll, { passive: true });
-    window.addEventListener("resize", updateSectionNavScroll);
     return () => {
-      cancelAnimationFrame(raf);
-      window.clearTimeout(readyTimer);
-      panel?.removeEventListener("transitionend", onPanelTransitionEnd);
+      observer.disconnect();
       nav.removeEventListener("scroll", updateSectionNavScroll);
-      window.removeEventListener("resize", updateSectionNavScroll);
     };
   }, []);
-
-  React.useEffect(() => {
-    updateSectionNavScroll();
-  });
 
   React.useEffect(() => {
     const body = bodyRef.current as HTMLElement | null;
@@ -229,46 +179,6 @@ export function SettingsContent(props: { onClose: () => void; artistCtrl: any })
     transparent: "Window Controls",
     config: "Config"
   };
-
-  const sectionNavScrollControls =
-    sectionNavControlsReady && sectionNavControls && ReactDOM?.createPortal ? (
-      <>
-        {sectionNavScroll.left &&
-          ReactDOM.createPortal(
-            <div
-              role="button"
-              tabIndex={0}
-              className="glowifySectionNavScrollBtn isLeft"
-              aria-label={t.aria?.scrollSectionsLeft || "Scroll sections left"}
-              style={{ top: `${sectionNavControls.top}px`, left: `${sectionNavControls.left}px` }}
-              onClick={() => scrollSectionNav(-1)}
-              onKeyDown={(e: any) => {
-                if (e.key === "Enter" || e.key === " ") scrollSectionNav(-1);
-              }}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" /></svg>
-            </div>,
-            document.body
-          )}
-        {sectionNavScroll.right &&
-          ReactDOM.createPortal(
-            <div
-              role="button"
-              tabIndex={0}
-              className="glowifySectionNavScrollBtn isRight"
-              aria-label={t.aria?.scrollSectionsRight || "Scroll sections right"}
-              style={{ top: `${sectionNavControls.top}px`, right: `${sectionNavControls.right}px` }}
-              onClick={() => scrollSectionNav(1)}
-              onKeyDown={(e: any) => {
-                if (e.key === "Enter" || e.key === " ") scrollSectionNav(1);
-              }}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-            </div>,
-            document.body
-          )}
-      </>
-    ) : null;
 
   const [accentMode, setAccentMode] = React.useState(readLS("glowify-accent-mode", "dynamic"));
   const [accentSource, setAccentSource] = React.useState(readLS("glowify-accent-source", "background"));
@@ -859,7 +769,7 @@ export function SettingsContent(props: { onClose: () => void; artistCtrl: any })
           onChange={(e: any) => setSearchQuery((e.target as HTMLInputElement).value)}
           spellCheck={false}
         />
-        <div className="glowifySectionNavWrap">
+        <div className={`glowifySectionNavWrap${sectionNavScroll.left ? " hasStart" : ""}${sectionNavScroll.right ? " hasEnd" : ""}`}>
           <div className="glowifySectionNav" ref={sectionNavRef}>
             {[
               { id: "language", title: titles.language || "Language" },
@@ -886,9 +796,23 @@ export function SettingsContent(props: { onClose: () => void; artistCtrl: any })
             </button>
             ))}
           </div>
+          {(["left", "right"] as const).map((side) => (
+            <div
+              key={side}
+              role="button"
+              tabIndex={sectionNavScroll[side] ? 0 : -1}
+              className={`glowifySectionNavScrollBtn ${side === "left" ? "isLeft" : "isRight"}${sectionNavScroll[side] ? "" : " isHidden"}`}
+              aria-label={side === "left" ? (t.aria?.scrollSectionsLeft || "Scroll sections left") : (t.aria?.scrollSectionsRight || "Scroll sections right")}
+              onClick={() => scrollSectionNav(side === "left" ? -1 : 1)}
+              onKeyDown={(e: any) => {
+                if (e.key === "Enter" || e.key === " ") scrollSectionNav(side === "left" ? -1 : 1);
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={side === "left" ? "M15 5 8 12l7 7" : "M9 5l7 7-7 7"} /></svg>
+            </div>
+          ))}
         </div>
       </div>
-      {sectionNavScrollControls}
 
       <div className="glowifySettingsBody" ref={bodyRef}>
 

@@ -212,9 +212,19 @@ export function ensureSettingsUiStyle() {
       -ms-overflow-style: none;
     }
     .glowifySectionNav::-webkit-scrollbar { width: 0; height: 0; display: none; }
+    @property --glowify-nav-fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+    @property --glowify-nav-fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+    .glowifySectionNav {
+      -webkit-mask-image: linear-gradient(to right, transparent calc(var(--glowify-nav-fade-l) * 0.6), #000 var(--glowify-nav-fade-l), #000 calc(100% - var(--glowify-nav-fade-r)), transparent calc(100% - var(--glowify-nav-fade-r) * 0.6));
+      mask-image: linear-gradient(to right, transparent calc(var(--glowify-nav-fade-l) * 0.6), #000 var(--glowify-nav-fade-l), #000 calc(100% - var(--glowify-nav-fade-r)), transparent calc(100% - var(--glowify-nav-fade-r) * 0.6));
+      transition: --glowify-nav-fade-l 0.3s ease, --glowify-nav-fade-r 0.3s ease;
+    }
+    .glowifySectionNavWrap.hasStart .glowifySectionNav { --glowify-nav-fade-l: 64px; }
+    .glowifySectionNavWrap.hasEnd .glowifySectionNav { --glowify-nav-fade-r: 64px; }
     .glowifySectionNavScrollBtn {
-      position: fixed;
-      z-index: 1000002;
+      position: absolute;
+      z-index: 2;
+      top: 10px;
       width: 30px;
       height: 28px;
       padding: 0;
@@ -229,8 +239,11 @@ export function ensureSettingsUiStyle() {
       box-shadow: var(--glowify-shadow);
       outline: var(--glowify-outline, none) !important;
       line-height: 1;
-      transition: transform 0.28s cubic-bezier(0.3, 2.25, 0.32, 1), box-shadow 0.28s ease, background-color 0.2s ease;
+      transition: transform 0.28s cubic-bezier(0.3, 2.25, 0.32, 1), box-shadow 0.28s ease, background-color 0.2s ease, opacity 0.25s ease;
     }
+    .glowifySectionNavScrollBtn.isLeft { left: 6px; }
+    .glowifySectionNavScrollBtn.isRight { right: 6px; }
+    .glowifySectionNavScrollBtn.isHidden { opacity: 0; transform: scale(0.7); pointer-events: none; }
     .glowifySectionNavScrollBtn svg {
       display: block;
       width: 14px;
